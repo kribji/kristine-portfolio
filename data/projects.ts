@@ -1,93 +1,219 @@
+export type Fact = { label: string; value: string; href?: string };
+export type StackItem = { label: string; value: string };
+
+/** Every project uses the same five sections, in this order. */
+export type ProjectSectionLabel = "Context" | "Challenge" | "Approach" | "Build" | "Outcome";
+
+export type ProjectSection = {
+  label: ProjectSectionLabel;
+  body?: string;
+  steps?: string[];
+  image?: { src: string; alt: string };
+  stack?: StackItem[];
+  points?: string[];
+  link?: { href: string; label: string };
+};
+
 export type Project = {
   slug: string;
   name: string;
   category: string;
   year: number;
+  /** Line under the title on the project page. */
   tagline: string;
-  description: string;
+  /** Short line on the homepage. */
+  summary: string;
+  /** Kicker above the title on the project page. */
+  kicker: string;
   image: string;
-  tech: string[];
-  role: string | string[];
+  imageFit?: "cover" | "contain";
   url: string;
+  facts: Fact[];
+  sections: ProjectSection[];
 };
 
 export const projects: Project[] = [
   {
     slug: "leados",
     name: "LeadOS",
-    category: "AI SAAS · PRODUCT",
+    category: "AI SaaS",
     year: 2026,
-    tagline:
-      "An AI-powered B2B lead generation platform built solo from concept to production.",
-    description:
-      "CONTEXT\nMost prospecting tools solve the wrong problem. They optimize for volume, returning long lists of company names with no signal about fit, intent, or timing. LeadOS was built to solve the quality problem with this core hypothesis: a smaller list of highly relevant, enriched contacts with verified details and real buying signals is worth more than a thousand cold names.\n\nTHE PROBLEM\nSales teams spend a disproportionate amount of time on prospecting that leads nowhere. Existing tools either return raw data with no context, require manual research to be actionable, or are built for markets where deep local data integration is not possible. LeadOS was designed from the ground up to change that ratio, with the goal being less time finding, more time selling.\n\nPRODUCT ARCHITECTURE\nThe platform is structured around an AI agent that runs a multi-step enrichment waterfall on every search. The agent reads the user's website and configurates a unique ICP from that, searches for matching companies, scans for buying signals, scrapes company websites, enriches contact data, scores each lead against the ICP, writes personalised outreach drafts, and filters disqualifiers — all in a single automated run. The output is not a list of companies. It is a set of decision-maker contacts with verified emails, fit scores, buying signal tags, and ready-to-send outreach drafts.\n\nTECHNICAL IMPLEMENTATION\nLeadOS is a full-stack SaaS product built entirely solo. The frontend is Next.js 14 with a mobile-first responsive interface built in TypeScript and Tailwind CSS. Authentication, database, and row-level security are handled by Supabase with PostgreSQL. The AI agent and enrichment logic run through the Anthropic Claude API. Company discovery uses Serper. Contact enrichment runs through FullEnrich with Hunter.io as fallback. Norwegian company and decision-maker data is pulled directly from brreg.no, which provides a competitive advantage in the Scandinavian market. Email infrastructure runs on Resend. Payments and plan management are handled by Lemonsqueezy with a full webhook integration. The entire system is deployed on Vercel.\n\nWHAT THIS BUILD DEMONSTRATES\nLeadOS required solving problems across the full stack simultaneously: designing a product from scratch, architecting a reliable multi-source data pipeline, handling real payments and plan limits, building a mobile-first UI under real constraints, and shipping to production alone. It launched publicly in May 2026 with paying users from day one.",
-    image: "/images/leados-logo.png",
-    tech: [
-      "Next.js 14",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase",
-      "PostgreSQL",
-      "Claude API",
-      "Serper",
-      "FullEnrich",
-      "Hunter.io",
-      "brreg.no",
-      "Resend",
-      "Lemonsqueezy",
-      "Vercel",
-    ],
-    role: "Solo founder, full-stack developer",
+    tagline: "An AI-powered B2B lead generation platform, built solo from concept to production.",
+    summary: "AI-powered B2B lead generation, built solo.",
+    kicker: "AI SaaS · Product · 2026",
+    image: "/images/leados-agent.png",
     url: "https://www.leados.tech/",
+    facts: [
+      { label: "Role", value: "Solo founder, full stack developer" },
+      { label: "Launched", value: "May 2026, paying users from day one" },
+      { label: "Core stack", value: "Next.js, Supabase, Claude API" },
+      { label: "Live", value: "leados.tech ↗", href: "https://www.leados.tech/" },
+    ],
+    sections: [
+      {
+        label: "Context",
+        body: "Most prospecting tools optimise for volume. LeadOS bets that a short list of enriched, relevant contacts with real buying signals beats a long list of cold names.",
+      },
+      {
+        label: "Challenge",
+        body: "Sales teams spend too much time on prospecting that goes nowhere. Existing tools hand back raw data without context, need manual research on top, or barely work in markets with thin local data, like Norway.",
+      },
+      {
+        label: "Approach",
+        body: "One AI agent run takes a company from website to ready outreach:",
+        steps: [
+          "Builds an ideal customer profile from your website",
+          "Finds matching companies and scans them for buying signals",
+          "Enriches decision makers with verified emails",
+          "Scores every lead and filters out disqualifiers",
+          "Drafts outreach tailored to each signal",
+        ],
+        image: { src: "/images/leados-pipeline.png", alt: "LeadOS pipeline diagram" },
+      },
+      {
+        label: "Build",
+        body: "A full stack SaaS built alone: frontend, auth and database, AI and enrichment, email, payments through webhooks, and deployment. Norwegian company data from brreg.no gives it an edge in Scandinavia.",
+        stack: [
+          { label: "Frontend", value: "Next.js 14, TypeScript, Tailwind" },
+          { label: "Data", value: "Supabase, PostgreSQL" },
+          { label: "AI", value: "Claude API" },
+          { label: "Enrichment", value: "Serper, FullEnrich, Hunter.io, brreg.no" },
+          { label: "Email & payments", value: "Resend, Lemonsqueezy" },
+          { label: "Hosting", value: "Vercel" },
+        ],
+      },
+      {
+        label: "Outcome",
+        points: [
+          "Product design from a blank page",
+          "A multi source data pipeline",
+          "Payments and plan limits",
+          "Shipping to production, alone",
+        ],
+      },
+    ],
   },
   {
     slug: "eveliina",
     name: "Eveliina",
-    category: "E-COMMERCE · WEBSHOP",
+    category: "Webshop",
     year: 2026,
-    tagline: "Headless ceramics ecommerce & digital presence",
-    description:
-      "CONTEXT\nThe project began without an existing website. The goal was to create a calm, refined digital space that reflects the artist's aesthetic while enabling direct product sales without relying on Shopify's default storefront themes.\n\nTECHNICAL ARCHITECTURE\nBuilt using Next.js App Router with dynamic routing for collections and product detail pages. Shopify is used as the inventory and commerce backend via the Storefront API, while the frontend remains fully custom and decoupled.\n\nDATA & UI SEPARATION\nImplemented a clear separation between API routes and UI components. Custom API endpoints handle communication with Shopify, while page components focus purely on presentation. This structure improves scalability, maintainability, and future CMS integration.\n\nTECHNICAL HIGHLIGHTS\nDynamic API routes for collections and products. Headless Shopify Storefront API integration. Clean URL structure: /shop/[collection]/[product]. Normalized product data layer for UI consistency. Production deployment via Netlify with environment-based configuration. Scalable structure prepared for CMS-driven content.\n\nDESIGN APPROACH\nThe interface emphasizes whitespace, restrained typography, and quiet motion. Large-format imagery allows the ceramics to lead, avoiding conventional ecommerce clutter while preserving clarity and usability.\n\nCOLLABORATION & ITERATION\nDeveloped in close collaboration with the client through iterative design feedback. The visual direction evolved over multiple refinements to balance artistic expression with commercial clarity.\n\nOUTCOME\nDelivered a production-ready ecommerce foundation that blends editorial storytelling with scalable commerce infrastructure. The system supports future product growth and content expansion without structural changes.",
+    tagline: "Headless ceramics ecommerce and a digital presence for a ceramics artist.",
+    summary: "Headless ceramics ecommerce.",
+    kicker: "Webshop · E-commerce · 2026",
     image: "/images/eveliina1.png",
-    tech: [
-      "Next.js (App Router)",
-      "TypeScript",
-      "Tailwind CSS",
-      "Shopify Storefront API",
-      "Netlify",
-      "Formspree",
-    ],
-    role: [
-      "Concept & Direction",
-      "UX & UI Design",
-      "Frontend Architecture",
-      "Shopify Storefront Integration",
-      "Deployment & Infrastructure",
-    ],
     url: "https://eveveliinastudio.com",
+    facts: [
+      { label: "Role", value: "Concept, UX/UI, frontend, Shopify integration" },
+      { label: "Client", value: "A ceramics artist starting from zero" },
+      { label: "Core stack", value: "Next.js, Shopify Storefront API" },
+      { label: "Live", value: "eveveliinastudio.com ↗", href: "https://eveveliinastudio.com" },
+    ],
+    sections: [
+      {
+        label: "Context",
+        body: "A calm, refined home for a ceramics artist, selling directly without the look of a default Shopify theme.",
+      },
+      {
+        label: "Challenge",
+        body: "There was no website. The goal was a digital space that feels like the artist's own work: quiet, tactile and unhurried.",
+      },
+      {
+        label: "Approach",
+        body: "Generous whitespace, restrained type, subtle motion and large images, so the ceramics lead and the usual ecommerce clutter falls away. Shaped over several rounds of feedback with the artist.",
+        image: { src: "/images/eveliina2.png", alt: "Eveliina design approach" },
+      },
+      {
+        label: "Build",
+        body: "Shopify runs the commerce. Everything you see is custom:",
+        steps: [
+          "Next.js App Router with dynamic routes for collections and products",
+          "Shopify Storefront API for inventory and checkout",
+          "Custom API endpoints, so components only handle presentation",
+          "Clean URLs in the form /shop/[collection]/[product]",
+          "A normalised product data layer for a consistent UI",
+        ],
+        stack: [
+          { label: "Frontend", value: "Next.js, TypeScript, Tailwind" },
+          { label: "Commerce", value: "Shopify Storefront API" },
+          { label: "Hosting", value: "Netlify" },
+          { label: "Forms", value: "Formspree" },
+        ],
+      },
+      {
+        label: "Outcome",
+        points: [
+          "A production ready commerce base",
+          "Editorial storytelling meets commerce",
+          "New products without structural changes",
+          "Ready for a CMS later",
+        ],
+        image: { src: "/images/eveliina3.png", alt: "Eveliina outcome" },
+      },
+    ],
   },
   {
     slug: "holidaze",
     name: "Holidaze",
-    category: "PROJECT",
+    category: "Concept",
     year: 2024,
-    tagline:
-      "A conceptual travel platform exploring how digital services can evolve alongside digitally mature users.",
-    description:
-      "CONTEXT\nHolidaze was developed as both a booking platform concept and a critical exploration of contemporary web design. The project emerged from the hypothesis that the future web should empower users rather than persuade them, favoring clarity and trust over conversion-driven patterns.\n\nDESIGN PHILOSOPHY\nRooted in Web3 design principles, the interface avoids traditional visual hierarchies, urgency cues, and funnel-based CTAs. Instead, it introduces flat information structures, minimal contrast, and ambient motion to create a calm, non-directive browsing experience.\n\nINTERACTION & MOTION\nA slowly rotating 3D globe functions as the primary navigation surface, allowing users to explore destinations spatially rather than through menus. Subtle motion, scroll-based scaling, and hover interactions add liveliness without breaking the minimalist intent.\n\nSYSTEM ARCHITECTURE\nThe platform is structured around modular, purpose-driven components. Venue data is fetched, filtered, and rendered through a scalable system supporting country-based discovery, search, and attribute filtering, with a clear separation between logic and presentation.\n\nINTENTIONAL TRADE-OFFS\nSome conventional accessibility and performance optimizations were deliberately softened to preserve design intent. These decisions were validated through Lighthouse audits, WCAG checks, and real user testing, confirming usability despite lower visual hierarchy.\n\nOUTCOME\nHolidaze demonstrates that digital experiences do not need to rely on urgency or persuasion to be effective. The project delivers a calm, trust-based interface that encourages intentional action, offering a vision for a more mature and respectful web.",
+    tagline: "A conceptual travel platform exploring how digital services can evolve alongside digitally mature users.",
+    summary: "Travel for digitally mature users.",
+    kicker: "Concept · Travel · 2024",
     image: "/images/holidaze1.png",
-    tech: ["React", "Tailwind CSS", "Three.js", "react-globe.gl", "REST APIs", "Netlify"],
-    role: [
-      "Concept & Research",
-      "UX & UI Design",
-      "Frontend Architecture",
-      "Interaction Design",
-      "Testing & QA",
-    ],
     url: "https://holid4ze.netlify.app/",
+    facts: [
+      { label: "Role", value: "Concept, research, UX/UI, frontend" },
+      { label: "Year", value: "2024" },
+      { label: "Core stack", value: "React, Three.js, react-globe.gl" },
+      { label: "Live", value: "holid4ze.netlify.app ↗", href: "https://holid4ze.netlify.app/" },
+    ],
+    sections: [
+      {
+        label: "Context",
+        body: "A booking platform built as a critique: websites should empower users, not persuade them.",
+      },
+      {
+        label: "Challenge",
+        body: "Most booking sites lean on urgency, funnels and persuasion to push conversion. Holidaze asks what booking travel feels like when clarity and trust come first.",
+      },
+      {
+        label: "Approach",
+        body: "No strong visual hierarchy, no urgency cues, no funnel style calls to action. Instead a flat information structure, low contrast and gentle ambient motion, so clarity and trust come before conversion.",
+        steps: [
+          "A slowly rotating 3D globe is the main navigation",
+          "Explore destinations spatially, country by country",
+          "Scroll scaling and hover add quiet life",
+          "Search and attribute filters on venue data",
+          "Modular components keep logic apart from presentation",
+        ],
+        image: { src: "/images/holidaze2.png", alt: "Holidaze globe navigation" },
+      },
+      {
+        label: "Build",
+        body: "Some standard accessibility and performance optimisations were relaxed on purpose to protect the design. Lighthouse audits, WCAG checks and user testing confirmed it stayed usable.",
+        stack: [
+          { label: "Frontend", value: "React, Tailwind" },
+          { label: "3D", value: "Three.js, react-globe.gl" },
+          { label: "Data", value: "REST APIs" },
+          { label: "Hosting", value: "Netlify" },
+        ],
+        link: { href: "https://github.com/Kristinebjorgan/holidaze", label: "View the code on GitHub ↗" },
+      },
+      {
+        label: "Outcome",
+        points: ["Effective without urgency", "Trust over conversion", "Calm by design", "A gentler idea of the web"],
+        image: { src: "/images/holidaze3.png", alt: "Holidaze outcome" },
+      },
+    ],
   },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
+}
+
+export function getNextProject(slug: string): Project {
+  const i = projects.findIndex((p) => p.slug === slug);
+  return projects[(i + 1) % projects.length];
 }

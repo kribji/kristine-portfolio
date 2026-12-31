@@ -11,11 +11,16 @@ const config: Config = {
       colors: {
         background: "#FFFFFF",
         foreground: "#0D0D0D",
+        ink: "#0A0A0A",
+        body: "#2A2A2A",
+        soft: "#4A4A4A",
+        rule: "#D9D9D9",
+        panel: "#F2F2F0",
         muted: "#888888",
         border: "#E5E5E5",
       },
       fontFamily: {
-        display: ["var(--font-playfair)", "serif"],
+        display: ["var(--font-newsreader)", "Georgia", "serif"],
         sans: ["var(--font-inter)", "sans-serif"],
       },
     },

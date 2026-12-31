@@ -1,21 +1,30 @@
+/** Every case study uses the same five sections, in this order. */
+export type CaseStudySectionLabel = "Abstract" | "Context" | "Problem" | "Analysis" | "Outcome";
+
 export type CaseStudySection = {
-  label: string;
-  body: string;
+  label: CaseStudySectionLabel;
+  body?: string;
+  steps?: string[];
+  cards?: { title: string; body: string }[];
+  quote?: string;
 };
 
 export type CaseStudy = {
   slug: string;
   title: string;
+  year: number;
+  /** Kept for older components: "CASE STUDY · year". */
   category: string;
   tagline: string;
+  /** Short line on the homepage. */
+  summary: string;
   readTime: string;
   tags: string[];
   pdf: string;
+  pdfNote: string;
   lens: string;
   focus: string;
   outcome: string;
-  intro: string;
-  highlights: string[];
   sections: CaseStudySection[];
 };
 
@@ -23,75 +32,87 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "ronin",
     title: "Ronin",
+    year: 2024,
     category: "CASE STUDY · 2024",
-    tagline: "A blockchain gaming case study",
+    tagline: "A blockchain gaming case study on scalability, cost and infrastructure in play to earn games.",
+    summary: "Blockchain gaming",
     readTime: "6 min read",
     tags: ["Infrastructure", "Scalability", "Web3"],
     pdf: "/pdf/ronin.pdf",
+    pdfNote: "The complete analysis, with flows and references.",
     lens: "Infrastructure decisions become UX decisions",
-    focus: "Scalability, cost, and economic feedback loops",
-    outcome: "A clear model for sustainable play-to-earn systems",
-    intro:
-      "A deep dive into scalability, cost, and infrastructure within play-to-earn gaming systems.",
-    highlights: [
-      "Treats transaction fees and latency as user-facing design constraints.",
-      "Maps where economic friction breaks the gameplay loop.",
-      "Explains why cheap and fast is not enough without trust and consistency.",
-      "Connects chain architecture to retention, pacing, and player behavior.",
-    ],
+    focus: "Scalability, cost and economic feedback loops",
+    outcome: "A clear model for sustainable play to earn systems",
     sections: [
       {
-        label: "PROBLEM",
-        body: "High transaction fees and slow confirmation times made gameplay loops feel unreliable.",
+        label: "Abstract",
+        body: "When every move in a game is a transaction, the network becomes part of the gameplay. This study looks at what that means for design.",
       },
       {
-        label: "ANALYSIS",
-        body: "Mapped user flows against network bottlenecks to find the highest pain points.",
+        label: "Context",
+        body: "Play to earn games turn every action into a transaction, so the chain underneath shapes how the game feels. The study asks:",
+        steps: [
+          "How transaction fees and latency act as design constraints",
+          "Where economic friction breaks the gameplay loop",
+          "Why cheap and fast isn't enough without trust and consistency",
+          "How chain architecture shapes retention and pacing",
+        ],
       },
       {
-        label: "LEARNINGS",
-        body: "Layer-2 chains unlock lower cost and more responsive play experiences when paired with clear UX.",
+        label: "Problem",
+        body: "High transaction fees and slow confirmations made gameplay feel unreliable. Players felt the infrastructure every time they acted.",
+      },
+      {
+        label: "Analysis",
+        body: "User flows were mapped against network bottlenecks to find where the biggest pain points actually sat.",
+      },
+      {
+        label: "Outcome",
+        quote: "Layer 2 chains make play cheaper and more responsive, but only when the UX makes that reliability visible.",
       },
     ],
   },
   {
     slug: "conserving-knowledge",
     title: "Conserving Knowledge",
+    year: 2023,
     category: "CASE STUDY · 2023",
-    tagline: "How teams retain insight in collaborative project work",
+    tagline: "How teams retain insight in collaborative, project based work.",
+    summary: "Team insight",
     readTime: "7 min read",
-    tags: ["Systems Thinking", "Organizational Learning", "Collaboration"],
+    tags: ["Systems thinking", "Organisational learning", "Collaboration"],
     pdf: "/pdf/conserving-knowledge.pdf",
+    pdfNote: "The complete study, with method and sources.",
     lens: "Knowledge loss is a leadership and design problem, not a documentation problem",
-    focus: "Tacit knowledge transfer across project-based organizations",
-    outcome: "A framework for designing learning into organizational culture",
-    intro:
-      "A systems-level case study on how organizations can better retain and reuse knowledge generated in project-based work. The study challenges documentation-first approaches and explores learning as a cultural, structural, and social process.",
-    highlights: [],
+    focus: "Tacit knowledge transfer across project based organisations",
+    outcome: "A framework for designing learning into culture",
     sections: [
       {
-        label: "CONTEXT",
-        body: "Project-based organizations generate vast amounts of knowledge, yet repeatedly experience the same mistakes. This case study investigates why accumulated insight so often fails to transfer between projects and into the permanent organization.",
+        label: "Abstract",
+        body: "A systems level study of how organisations can keep and reuse what they learn from projects, and why documentation first approaches fall short.",
       },
       {
-        label: "CORE PROBLEM",
-        body: "The most valuable knowledge in projects is tacit: embedded in people, relationships, and shared context. Traditional reports primarily capture explicit knowledge, leaving critical experience undocumented and effectively lost once a project ends.",
+        label: "Context",
+        body: "Project based organisations produce huge amounts of knowledge, and still keep repeating the same mistakes.",
       },
       {
-        label: "LEARNING AS A SYSTEM",
-        body: "Rather than treating learning as a byproduct, the study reframes it as a system requiring infrastructure, process, and culture. Learning must be designed, supported, and actively prioritized alongside time, cost, and delivery.",
+        label: "Problem",
+        body: "The most valuable knowledge is tacit. It lives in people and relationships, while reports mostly capture what is explicit.",
       },
       {
-        label: "KEY MECHANISMS",
-        body: "The study highlights roundtable dialogues, simulation exercises, structured reflection, and personnel continuity as effective mechanisms for transferring tacit knowledge across projects.",
+        label: "Analysis",
+        body: "Learning should be treated as infrastructure, process and culture, and prioritised alongside time, cost and delivery.",
+        cards: [
+          { title: "Roundtables", body: "Dialogue across roles and projects" },
+          { title: "Simulations", body: "Practising decisions before they matter" },
+          { title: "Reflection", body: "Structured time to look back" },
+          { title: "Continuity", body: "Keeping people who carry knowledge together" },
+        ],
       },
       {
-        label: "ORGANIZATIONAL INSIGHT",
-        body: "Sustainable learning occurs when organizations value reflection, trust, and openness. Performance improves as a consequence of learning, not as its prerequisite — a reversal of many traditional project management assumptions.",
-      },
-      {
-        label: "OUTCOME",
-        body: "The case study concludes that knowledge conservation is not a documentation problem, but a leadership and design challenge. Organizations that intentionally design for learning gain long-term adaptability, resilience, and innovation capacity.",
+        label: "Outcome",
+        body: "Learning depends on reflection, trust and openness. Performance improves as a result of learning, not the other way round.",
+        quote: "Organisations that design for learning gain adaptability, resilience and the capacity to innovate.",
       },
     ],
   },
@@ -99,4 +120,9 @@ export const caseStudies: CaseStudy[] = [
 
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
   return caseStudies.find((study) => study.slug === slug);
+}
+
+export function getNextCaseStudy(slug: string): CaseStudy {
+  const i = caseStudies.findIndex((s) => s.slug === slug);
+  return caseStudies[(i + 1) % caseStudies.length];
 }

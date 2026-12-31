@@ -1,30 +1,12 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { getProjectBySlug, projects } from "@/data/projects";
-import ProjectImage from "@/components/ProjectImage";
-import ProjectOverview from "@/components/ProjectOverview";
+import {
+  Body, FactRow, Figure, NextLink, PageHeader, PageNav, Points, Section, StackGrid, Steps, container,
+} from "@/components/editorial";
+import { getNextProject, getProjectBySlug, projects } from "@/data/projects";
 
 type Props = {
   params: { slug: string };
-};
-
-const projectSectionImages: Record<string, Record<string, string>> = {
-  leados: {
-    CONTEXT: "/images/leados-agent.png",
-    "PRODUCT ARCHITECTURE": "/images/leados-pipeline.png",
-  },
-  eveliina: {
-    CONTEXT: "/images/eveliina1.png",
-    "DESIGN APPROACH": "/images/eveliina2.png",
-    OUTCOME: "/images/eveliina3.png",
-  },
-  holidaze: {
-    CONTEXT: "/images/holidaze1.png",
-    "INTERACTION & MOTION": "/images/holidaze2.png",
-    OUTCOME: "/images/holidaze3.png",
-  },
 };
 
 export function generateStaticParams() {
@@ -44,107 +26,55 @@ export default function ProjectPage({ params }: Props) {
   const project = getProjectBySlug(params.slug);
   if (!project) notFound();
 
-  const sectionImages = projectSectionImages[project.slug];
-  const hasStructuredOverview = Boolean(sectionImages);
+  const index = projects.findIndex((p) => p.slug === project.slug);
+  const next = getNextProject(project.slug);
+  const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
     <>
-      <Navbar />
-      <main className="mx-auto max-w-[800px] px-6 pb-24 pt-28 md:px-10 md:pt-32">
-        <Link
-          href="/#work"
-          className="small-caps text-foreground transition-opacity hover:opacity-60"
-        >
-          Back
-        </Link>
+      <PageNav counter={`${pad(index + 1)} / ${pad(projects.length)}`} />
+      <PageHeader kicker={project.kicker} title={project.name} tagline={project.tagline} />
 
-        <h1 className="mt-10 font-display text-[48px] leading-none text-foreground md:text-[64px]">
-          {project.name}
-        </h1>
+      <div className={`${container} pt-14`}>
+        <FactRow items={project.facts} />
+      </div>
 
-        <p className="mt-4 font-sans text-[16px] text-muted">{project.tagline}</p>
+      <div className={`${container} mt-[72px]`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={project.image}
+          alt={project.name}
+          className={`aspect-video w-full bg-panel ${project.imageFit === "contain" ? "object-contain" : "object-cover"}`}
+        />
+      </div>
 
-        {project.slug !== "holidaze" && (
-          <div className="mt-12">
-            <ProjectImage src={project.image} alt={project.name} name={project.name} />
-          </div>
-        )}
-
-        <div className="mt-16 space-y-12">
-          <section>
-            <p className="small-caps text-muted">Overview</p>
-            {hasStructuredOverview ? (
-              <ProjectOverview
-                description={project.description}
-                sectionImages={sectionImages}
-              />
-            ) : (
-              <p className="mt-4 font-sans text-[16px] leading-[1.8] text-foreground">
-                {project.description}
-              </p>
+      <main className={container}>
+        {project.sections.map((section, i) => (
+          <Section key={section.label} n={i + 1} label={section.label}>
+            {section.body && <Body className={section.steps || section.stack ? "mb-8" : ""}>{section.body}</Body>}
+            {section.steps && <Steps items={section.steps} />}
+            {section.stack && (
+              <div className={section.steps ? "mt-10" : ""}>
+                <StackGrid items={section.stack} />
+              </div>
             )}
-          </section>
-
-          <section>
-            <p className="small-caps text-muted">Role</p>
-            {Array.isArray(project.role) ? (
-              <ul className="mt-4 space-y-1">
-                {project.role.map((item) => (
-                  <li
-                    key={item}
-                    className="font-sans text-[16px] text-foreground"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-4 font-sans text-[16px] text-foreground">
-                {project.role}
-              </p>
+            {section.points && <Points items={section.points} />}
+            {section.link && (
+              <a
+                href={section.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex min-h-[44px] items-center text-[16px] underline underline-offset-[5px]"
+              >
+                {section.link.label}
+              </a>
             )}
-          </section>
-
-          <section>
-            <p className="small-caps text-muted">Tech Stack</p>
-            <ul className="mt-4 space-y-1">
-              {project.tech.map((item) => (
-                <li
-                  key={item}
-                  className="font-sans text-[16px] text-foreground"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {(project.url && project.url !== "#") || project.slug === "holidaze" ? (
-            <section className="flex items-center gap-8">
-              {project.url && project.url !== "#" && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="small-caps text-foreground transition-opacity hover:opacity-60"
-                >
-                  Visit
-                </a>
-              )}
-              {project.slug === "holidaze" && (
-                <a
-                  href="https://github.com/Kristinebjorgan/holidaze"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="small-caps text-foreground transition-opacity hover:opacity-60"
-                >
-                  Github
-                </a>
-              )}
-            </section>
-          ) : null}
-        </div>
+            {section.image && <Figure src={section.image.src} alt={section.image.alt} />}
+          </Section>
+        ))}
       </main>
+
+      <NextLink href={`/projects/${next.slug}`} kicker="Next project" title={next.name} />
       <Footer />
     </>
   );
