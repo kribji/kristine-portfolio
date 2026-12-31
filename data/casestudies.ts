@@ -78,7 +78,7 @@ export const caseStudies: CaseStudy[] = [
     year: 2023,
     category: "CASE STUDY · 2023",
     tagline: "How teams retain insight in collaborative, project based work.",
-    summary: "Team insight",
+    summary: "Organisational learning",
     readTime: "7 min read",
     tags: ["Systems thinking", "Organisational learning", "Collaboration"],
     pdf: "/pdf/conserving-knowledge.pdf",
