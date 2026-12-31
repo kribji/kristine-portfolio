@@ -97,7 +97,7 @@ export default function LinesHome() {
   const hx = a[0] + (b[0] - a[0]) * t;
   const hy = a[1] + (b[1] - a[1]) * t;
   const camX = Math.min(g.camMaxX, Math.max(0, hx - g.anchor * W));
-  const camY = Math.max(0, hy - 0.3 * H);
+  const camY = Math.max(0, hy - g.aY * H);
   const off = 1 - sHead / g.L;
 
   const reveal = (row: number) => {
@@ -117,7 +117,7 @@ export default function LinesHome() {
 
   const colW = (g.anchor - 0.07) * W - g.band + 0.07 * W - g.m;
   const colL = (X: number) => X - g.band - colW;
-  const top = 0.14 * H + g.dThick;
+  const top = g.topGap + g.dThick;
   const tab = (hidden: boolean) => (hidden ? -1 : undefined);
 
   const stroke = (d: string, color: string, width: number) => (
@@ -147,7 +147,7 @@ export default function LinesHome() {
           </svg>
 
           <section aria-label="Intro" style={{ position: "absolute", top: g.Y[0] + top, left: g.m, width: g.X[0] - g.band - g.m, ...hero.style }}>
-            <h1 className="font-display" style={{ margin: 0, fontWeight: 400, fontSize: "clamp(64px, 10vw, 168px)", lineHeight: 0.88, letterSpacing: "-0.02em" }}>
+            <h1 className="font-display" style={{ margin: 0, fontWeight: 400, fontSize: "clamp(56px, min(10vw, 17vh), 168px)", lineHeight: 0.88, letterSpacing: "-0.02em" }}>
               Kristine<br />Bjørgan
             </h1>
             <p style={{ margin: "32px 0 0", maxWidth: 440, fontSize: "clamp(15px, 1.2vw, 18px)", lineHeight: 1.6, color: THEME.muted }}>
@@ -162,11 +162,11 @@ export default function LinesHome() {
                 key={project.slug}
                 href={`/projects/${project.slug}`}
                 tabIndex={tab(work.hidden)}
-                className="group flex items-baseline justify-between gap-4 py-5"
+                className="group flex items-baseline justify-between gap-4 py-[clamp(12px,2.2vh,20px)]"
                 style={{ borderTop: `1px solid ${THEME.text}`, borderBottom: i === projects.length - 1 ? `1px solid ${THEME.text}` : undefined }}
               >
                 <span className="flex flex-col gap-1.5">
-                  <span className="font-display" style={{ fontSize: "clamp(32px, 3.4vw, 52px)", lineHeight: 1 }}>{project.name}</span>
+                  <span className="font-display" style={{ fontSize: "clamp(28px, min(3.4vw, 6.5vh), 52px)", lineHeight: 1 }}>{project.name}</span>
                   <span style={{ fontSize: 14, color: THEME.muted }}>{project.summary}</span>
                 </span>
                 <span className="flex items-baseline gap-4 whitespace-nowrap" style={{ fontSize: 13, color: THEME.muted }}>
@@ -191,10 +191,10 @@ export default function LinesHome() {
                 key={study.slug}
                 href={`/case-studies/${study.slug}`}
                 tabIndex={tab(cases.hidden)}
-                className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-6"
+                className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-[clamp(14px,2.6vh,24px)]"
                 style={{ borderTop: `1px solid ${THEME.text}`, borderBottom: i === caseStudies.length - 1 ? `1px solid ${THEME.text}` : undefined }}
               >
-                <span className="font-display" style={{ fontSize: "clamp(40px, 4.6vw, 72px)", lineHeight: 1 }}>{study.title}</span>
+                <span className="font-display" style={{ fontSize: "clamp(34px, min(4.6vw, 8vh), 72px)", lineHeight: 1 }}>{study.title}</span>
                 <span className="flex items-baseline gap-4" style={{ fontSize: 13, color: THEME.muted }}>
                   {study.summary} · {study.year}
                   <span aria-hidden="true" className="text-[20px] transition-transform duration-200 group-hover:translate-x-1.5" style={{ color: THEME.text }}>→</span>
@@ -205,7 +205,7 @@ export default function LinesHome() {
 
           <section id="contact" aria-label="Contact" style={{ position: "absolute", top: g.Y[4] + top, left: g.camMaxX + g.m, width: W - 2 * g.m, ...contact.style }}>
             <h2 className="small-caps" style={{ margin: "0 0 20px", fontSize: 12 }}>Contact</h2>
-            <p className="font-display" style={{ margin: 0, fontSize: "clamp(56px, 8.5vw, 140px)", lineHeight: 0.9, letterSpacing: "-0.01em" }}>
+            <p className="font-display" style={{ margin: 0, fontSize: "clamp(48px, min(8.5vw, 15vh), 140px)", lineHeight: 0.9, letterSpacing: "-0.01em" }}>
               Let&apos;s work<br />together.
             </p>
             <ContactLinks onContact={() => setContactOpen(true)} hidden={contact.hidden} />

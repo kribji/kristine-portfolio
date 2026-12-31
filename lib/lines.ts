@@ -26,7 +26,11 @@ export function geometry(W: number, H: number) {
   const dThin = -(wMid / 2 + gap + wThin / 2);
   const R = 130 * k;
   // intro → down → projects → up to the top corner → about → down → case studies → down → contact
-  const Y0 = 0.3 * H;
+  // On short screens the stripes sit higher, so the content below them fits.
+  const short = H < 760;
+  const aY = short ? 0.2 : 0.3;
+  const topGap = (short ? 0.1 : 0.14) * H;
+  const Y0 = aY * H;
   const Y1 = Y0 + 0.72 * H;
   const Ya = Y0;
   const Yc = Y1;
@@ -49,7 +53,7 @@ export function geometry(W: number, H: number) {
   const band = dThick + wThick / 2 + 48 * k;
   const camMaxX = X4 - 1.08 * W;
   return {
-    k, m, anchor, wThick, wMid, wThin, dThick, dThin, R,
+    k, m, anchor, aY, topGap, wThick, wMid, wThin, dThick, dThin, R,
     Y: [Y0, Y1, Ya, Yc, Yk], X: [X0, X1, X2, X3, X4],
     pts, lens, cum, L: cum[cum.length - 1], band, camMaxX,
   };
