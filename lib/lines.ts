@@ -25,16 +25,19 @@ export function geometry(W: number, H: number) {
   const dThick = wMid / 2 + gap + wThick / 2;
   const dThin = -(wMid / 2 + gap + wThin / 2);
   const R = 130 * k;
+  // intro → down → projects → up to the top corner → about → down → case studies → down → contact
   const Y0 = 0.3 * H;
   const Y1 = Y0 + 0.72 * H;
-  const Y2 = Y1 + 0.88 * H;
-  const Y3 = Y2 + 0.7 * H;
+  const Ya = Y0;
+  const Yc = Y1;
+  const Yk = Y1 + 0.7 * H;
   const X0 = (anchor + 0.1) * W;
   const X1 = X0 + 1.05 * W;
-  const X2 = X1 + 0.95 * W;
-  const X3 = X2 + 1.4 * W;
+  const X2 = X1 + 1.05 * W;
+  const X3 = X2 + 0.95 * W;
+  const X4 = X3 + 1.4 * W;
   const pts: Point[] = [
-    [-80, Y0], [X0, Y0], [X0, Y1], [X1, Y1], [X1, Y2], [X2, Y2], [X2, Y3], [X3, Y3],
+    [-80, Y0], [X0, Y0], [X0, Y1], [X1, Y1], [X1, Ya], [X2, Ya], [X2, Yc], [X3, Yc], [X3, Yk], [X4, Yk],
   ];
   const lens: number[] = [];
   const cum = [0];
@@ -44,10 +47,10 @@ export function geometry(W: number, H: number) {
     cum.push(cum[i] + l);
   }
   const band = dThick + wThick / 2 + 48 * k;
-  const camMaxX = X3 - 1.08 * W;
+  const camMaxX = X4 - 1.08 * W;
   return {
     k, m, anchor, wThick, wMid, wThin, dThick, dThin, R,
-    Y: [Y0, Y1, Y2, Y3], X: [X0, X1, X2, X3],
+    Y: [Y0, Y1, Ya, Yc, Yk], X: [X0, X1, X2, X3, X4],
     pts, lens, cum, L: cum[cum.length - 1], band, camMaxX,
   };
 }

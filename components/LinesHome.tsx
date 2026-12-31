@@ -18,6 +18,12 @@ const THEME = {
   track: "#DDDDDD",
 };
 
+const ABOUT = [
+  "At heart I\u2019m a frontend developer and product builder, working where UX, systems thinking, architecture and code meet. I have formal frontend training and a degree in project management.",
+  "I design and build calm, minimal web experiences from concept to deployment, from focused websites and webshops to AI-powered SaaS products I\u2019ve built solo. I work with a limited number of clients, with direct communication and intentional decisions.",
+];
+const TOOLS = "Next.js · React · TypeScript · Tailwind · Supabase · Anthropic API · Three.js · Shopify Storefront API · Figma";
+
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 export default function LinesHome() {
@@ -105,8 +111,9 @@ export default function LinesHome() {
   };
   const hero = reveal(0);
   const work = reveal(1);
-  const cases = reveal(2);
-  const contact = reveal(3);
+  const about = reveal(2);
+  const cases = reveal(3);
+  const contact = reveal(4);
 
   const colW = (g.anchor - 0.07) * W - g.band + 0.07 * W - g.m;
   const colL = (X: number) => X - g.band - colW;
@@ -123,11 +130,11 @@ export default function LinesHome() {
         <div
           style={{
             position: "absolute", left: 0, top: 0,
-            width: Math.round(g.X[3] + 200), height: Math.round(g.Y[3] + H),
+            width: Math.round(g.X[4] + 200), height: Math.round(g.Y[4] + H),
             transform: `translate3d(${-camX}px, ${-camY}px, 0)`, willChange: "transform",
           }}
         >
-          <svg width={Math.round(g.X[3] + 200)} height={Math.round(g.Y[3] + H)} aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+          <svg width={Math.round(g.X[4] + 200)} height={Math.round(g.Y[4] + H)} aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
             <defs>
               <clipPath id="kb-over-thin"><path d={paths.clipThin} /></clipPath>
               <clipPath id="kb-over-mid"><path d={paths.clipMid} /></clipPath>
@@ -170,7 +177,14 @@ export default function LinesHome() {
             ))}
           </section>
 
-          <section aria-label="Case studies" style={{ position: "absolute", top: g.Y[2] + top, left: colL(g.X[2]), width: colW, ...cases.style }}>
+          <section id="about" aria-label="About" style={{ position: "absolute", top: g.Y[2] + top, left: colL(g.X[2]), width: colW, ...about.style }}>
+            {ABOUT.map((text, i) => (
+              <p key={i} style={{ margin: i ? "16px 0 0" : 0, maxWidth: 560, fontSize: 16, lineHeight: 1.65, color: THEME.muted }}>{text}</p>
+            ))}
+            <p style={{ margin: "28px 0 0", fontSize: 13, lineHeight: 1.7, color: THEME.muted }}>{TOOLS}</p>
+          </section>
+
+          <section aria-label="Case studies" style={{ position: "absolute", top: g.Y[3] + top, left: colL(g.X[3]), width: colW, ...cases.style }}>
             <h2 className="small-caps" style={{ margin: "0 0 20px", fontSize: 12 }}>Case studies</h2>
             {caseStudies.map((study, i) => (
               <Link
@@ -189,7 +203,7 @@ export default function LinesHome() {
             ))}
           </section>
 
-          <section id="contact" aria-label="Contact" style={{ position: "absolute", top: g.Y[3] + top, left: g.camMaxX + g.m, width: W - 2 * g.m, ...contact.style }}>
+          <section id="contact" aria-label="Contact" style={{ position: "absolute", top: g.Y[4] + top, left: g.camMaxX + g.m, width: W - 2 * g.m, ...contact.style }}>
             <h2 className="small-caps" style={{ margin: "0 0 20px", fontSize: 12 }}>Contact</h2>
             <p className="font-display" style={{ margin: 0, fontSize: "clamp(56px, 8.5vw, 140px)", lineHeight: 0.9, letterSpacing: "-0.01em" }}>
               Let&apos;s work<br />together.
@@ -242,6 +256,10 @@ function StaticHome({ onContact }: { onContact: () => void }) {
             <span className="text-[13px] text-soft">{project.category} · {project.year} →</span>
           </Link>
         ))}
+      </section>
+      <section id="about" className="mt-24 max-w-[560px] text-[16px] leading-[1.65] text-soft">
+        {ABOUT.map((text) => <p key={text} className="mt-4 first:mt-0">{text}</p>)}
+        <p className="mt-7 text-[13px]">{TOOLS}</p>
       </section>
       <section className="mt-24">
         <h2 className="small-caps mb-5">Case studies</h2>
