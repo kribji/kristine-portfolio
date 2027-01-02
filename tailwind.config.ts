@@ -20,7 +20,7 @@ const config: Config = {
         border: "#E5E5E5",
       },
       fontFamily: {
-        display: ["var(--font-newsreader)", "Georgia", "serif"],
+        display: ["var(--font-work-sans)", "system-ui", "sans-serif"],
         sans: ["var(--font-inter)", "sans-serif"],
       },
     },

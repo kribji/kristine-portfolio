@@ -64,14 +64,14 @@ export default function CaseStudyPage({ params }: Props) {
                 {section.cards.map((card, j) => (
                   <div key={card.title} className="border-t border-ink pt-4">
                     <div className="text-[13px] text-soft">{String(j + 1).padStart(2, "0")}</div>
-                    <div className="mt-3 whitespace-nowrap font-display text-[22px] leading-[1.2]">{card.title}</div>
+                    <div className="mt-3 whitespace-nowrap font-display text-[22px] font-light leading-[1.2]">{card.title}</div>
                     <p className="mt-2.5 text-[15px] leading-[1.55] text-soft">{card.body}</p>
                   </div>
                 ))}
               </div>
             )}
             {section.quote && (
-              <p className={`max-w-[820px] font-display text-[clamp(24px,2.4vw,32px)] leading-[1.3] ${section.body ? "mt-8" : ""}`}>
+              <p className={`max-w-[820px] font-display font-light text-[clamp(24px,2.4vw,32px)] leading-[1.3] ${section.body ? "mt-8" : ""}`}>
                 {section.quote}
               </p>
             )}
@@ -80,7 +80,7 @@ export default function CaseStudyPage({ params }: Props) {
 
         <div className="mt-[88px] flex flex-wrap items-center justify-between gap-6 bg-panel p-10">
           <div>
-            <div className="whitespace-nowrap font-display text-[clamp(22px,2vw,28px)]">Read the full study</div>
+            <div className="whitespace-nowrap font-display text-[clamp(22px,2vw,28px)] font-light">Read the full study</div>
             <p className="mt-2 text-[15px] text-soft">{study.pdfNote}</p>
           </div>
           <a

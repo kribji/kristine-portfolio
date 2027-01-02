@@ -77,7 +77,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           ×
         </button>
 
-        <h3 id="contact-modal-title" className="pr-8 font-display text-[28px] text-foreground">
+        <h3 id="contact-modal-title" className="pr-8 font-display text-[28px] font-light text-foreground">
           Get in touch
         </h3>
 

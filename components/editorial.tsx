@@ -21,7 +21,7 @@ export function PageHeader({ kicker, title, tagline, children }: { kicker: strin
   return (
     <header className={`${container} pt-[clamp(56px,9vw,120px)]`}>
       <p className="mb-6 text-[13px] uppercase tracking-[0.12em] text-soft">{kicker}</p>
-      <h1 className="whitespace-nowrap font-display text-[clamp(34px,5.4vw,80px)] font-normal leading-none tracking-[-0.02em]">
+      <h1 className="whitespace-nowrap font-display text-[clamp(34px,5.4vw,80px)] font-light leading-none tracking-[-0.02em]">
         {title}
       </h1>
       <p className="mt-8 max-w-[640px] text-[clamp(19px,1.7vw,23px)] leading-[1.45] text-body">{tagline}</p>
