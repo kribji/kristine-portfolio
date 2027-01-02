@@ -147,7 +147,7 @@ export default function LinesHome() {
           </svg>
 
           <section aria-label="Intro" style={{ position: "absolute", top: g.Y[0] + top, left: g.m, width: g.X[0] - g.band - g.m, ...hero.style }}>
-            <h1 className="font-display" style={{ margin: 0, fontWeight: 400, fontSize: "clamp(56px, min(10vw, 17vh), 168px)", lineHeight: 0.88, letterSpacing: "-0.02em" }}>
+            <h1 className="font-display" style={{ margin: 0, fontWeight: 300, fontSize: "clamp(56px, min(10vw, 17vh), 168px)", lineHeight: 0.88, letterSpacing: "-0.02em" }}>
               Kristine<br />Bjørgan
             </h1>
             <p style={{ margin: "32px 0 0", maxWidth: 440, fontSize: "clamp(15px, 1.2vw, 18px)", lineHeight: 1.6, color: THEME.muted }}>
@@ -165,7 +165,7 @@ export default function LinesHome() {
                 style={{ borderTop: `1px solid ${THEME.text}`, borderBottom: i === projects.length - 1 ? `1px solid ${THEME.text}` : undefined }}
               >
                 <span className="flex flex-col gap-1.5">
-                  <span className="font-display" style={{ fontSize: "clamp(28px, min(3.4vw, 6.5vh), 52px)", lineHeight: 1 }}>{project.name}</span>
+                  <span className="font-display" style={{ fontWeight: 300, fontSize: "clamp(28px, min(3.4vw, 6.5vh), 52px)", lineHeight: 1 }}>{project.name}</span>
                   <span style={{ fontSize: 14, color: THEME.muted }}>{project.summary}</span>
                 </span>
                 <span className="flex items-baseline gap-4 whitespace-nowrap" style={{ fontSize: 13, color: THEME.muted }}>
@@ -193,7 +193,7 @@ export default function LinesHome() {
                 className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-[clamp(14px,2.6vh,24px)] sm:flex-nowrap"
                 style={{ borderTop: `1px solid ${THEME.text}`, borderBottom: i === caseStudies.length - 1 ? `1px solid ${THEME.text}` : undefined }}
               >
-                <span className="font-display" style={{ fontSize: "clamp(32px, min(3.6vw, 8vh), 60px)", lineHeight: 1, whiteSpace: "nowrap" }}>{study.title}</span>
+                <span className="font-display" style={{ fontWeight: 300, fontSize: "clamp(28px, min(2.8vw, 7vh), 48px)", lineHeight: 1, whiteSpace: "nowrap" }}>{study.title}</span>
                 <span className="flex items-baseline gap-4 whitespace-nowrap" style={{ fontSize: 13, color: THEME.muted }}>
                   {study.summary} · {study.year}
                   <span aria-hidden="true" className="text-[20px] transition-transform duration-200 group-hover:translate-x-1.5" style={{ color: THEME.text }}>→</span>
@@ -203,7 +203,7 @@ export default function LinesHome() {
           </section>
 
           <section id="contact" aria-label="Contact" style={{ position: "absolute", top: g.Y[4] + top, left: g.camMaxX + g.m, width: W - 2 * g.m, ...contact.style }}>
-            <p className="font-display" style={{ margin: 0, fontSize: "clamp(48px, min(8.5vw, 15vh), 140px)", lineHeight: 0.9, letterSpacing: "-0.01em" }}>
+            <p className="font-display" style={{ margin: 0, fontWeight: 300, fontSize: "clamp(48px, min(8.5vw, 15vh), 140px)", lineHeight: 0.9, letterSpacing: "-0.01em" }}>
               Let&apos;s work<br />together.
             </p>
             <ContactLinks onContact={() => setContactOpen(true)} hidden={contact.hidden} />
@@ -242,14 +242,14 @@ function ContactLinks({ onContact, hidden = false }: { onContact: () => void; hi
 function StaticHome({ onContact }: { onContact: () => void }) {
   return (
     <main className="mx-auto max-w-[1280px] px-[clamp(20px,5vw,64px)] py-24 text-ink">
-      <h1 className="font-display text-[clamp(56px,10vw,140px)] font-normal leading-[0.9]">Kristine<br />Bjørgan</h1>
+      <h1 className="font-display text-[clamp(56px,10vw,140px)] font-light leading-[0.9]">Kristine<br />Bjørgan</h1>
       <p className="mt-8 max-w-[440px] text-[17px] leading-relaxed text-soft">
         Full stack developer, AI engineer and concept designer.
       </p>
       <section id="work" className="mt-24">
         {projects.map((project) => (
           <Link key={project.slug} href={`/projects/${project.slug}`} className="flex items-baseline justify-between gap-4 border-t border-ink py-5 last:border-b">
-            <span className="font-display text-[40px] leading-none">{project.name}</span>
+            <span className="font-display text-[40px] leading-none font-light">{project.name}</span>
             <span className="text-[13px] text-soft">{project.category} · {project.year} →</span>
           </Link>
         ))}
@@ -262,13 +262,13 @@ function StaticHome({ onContact }: { onContact: () => void }) {
         <h2 className="small-caps mb-5">Case studies</h2>
         {caseStudies.map((study) => (
           <Link key={study.slug} href={`/case-studies/${study.slug}`} className="flex flex-wrap items-baseline justify-between gap-4 border-t border-ink py-6 last:border-b">
-            <span className="font-display text-[44px] leading-none">{study.title}</span>
+            <span className="font-display text-[44px] leading-none font-light">{study.title}</span>
             <span className="text-[13px] text-soft">{study.summary} · {study.year} →</span>
           </Link>
         ))}
       </section>
       <section id="contact" className="mt-24">
-        <p className="font-display text-[clamp(48px,8vw,120px)] leading-[0.9]">Let&apos;s work<br />together.</p>
+        <p className="font-display text-[clamp(48px,8vw,120px)] font-light leading-[0.9]">Let&apos;s work<br />together.</p>
         <ContactLinks onContact={onContact} />
       </section>
     </main>
